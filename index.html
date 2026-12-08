@@ -1,395 +1,144 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TEERATEP - กฎกลาง & ช่องทางโอน</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Prompt', sans-serif;
-      background-color: #050811;
-      color: #f8fafc;
-      line-height: 1.55;
-    }
-    .top-banner {
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-      display: block;
-    }
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8, 13, 26, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid #1e293b;
-      border-bottom: 1px solid #1e293b;
-      padding: 12px 10px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-    .navbar a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-    }
-    .navbar a.brand {
-      color: #38bdf8;
-      font-weight: 700;
-    }
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 16px 14px 40px;
-    }
-    .hero {
-      text-align: center;
-      padding: 20px 14px;
-      background: radial-gradient(circle at top, #111d38 0%, #050811 100%);
-      border-radius: 16px;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 20px;
-      border: 1px solid #0284c7;
-      background: rgba(2, 132, 199, 0.15);
-      color: #38bdf8;
-      font-size: 11px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      font-size: 28px;
-      margin: 0 0 6px;
-    }
-    .hero p {
-      color: #cbd5e1;
-      font-size: 13px;
-      margin: 0 0 18px;
-    }
-    .clock-box {
-      background: #091122;
-      border: 1px solid #1d4ed8;
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 0 20px rgba(29, 78, 216, 0.25);
-    }
-    .clock-label {
-      font-size: 12px;
-      color: #38bdf8;
-    }
-    .clock-time {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #ffffff;
-      margin: 2px 0;
-    }
-    .clock-date {
-      font-size: 13px;
-      color: #94a3b8;
-    }
-    .sec-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 26px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sec-title span {
-      color: #38bdf8;
-    }
-    .copy-all-btn {
-      width: 100%;
-      background: #0d1528;
-      border: 1px solid #2563eb;
-      color: #ffffff;
-      padding: 12px;
-      border-radius: 12px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .copy-all-btn:active {
-      background: #1e3a8a;
-    }
-    .rule-item {
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      font-size: 14px;
-      color: #f1f5f9;
-    }
-    .sub-bullets {
-      margin-top: 8px;
-      padding-left: 8px;
-      font-size: 13.5px;
-      color: #cbd5e1;
-    }
-    .sub-bullets div {
-      margin-bottom: 4px;
-    }
-    .red-box {
-      background: rgba(127, 29, 29, 0.28);
-      border: 1px solid #dc2626;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 12px 0;
-      font-size: 14px;
-    }
-    .red-box .title {
-      color: #f87171;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .center-pill {
-      background: rgba(127, 29, 29, 0.25);
-      border: 1px solid #b91c1c;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .grid-card {
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .check-card {
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #162036;
-      font-size: 13.5px;
-    }
-    .check-row:last-child {
-      border-bottom: none;
-    }
-    .num-badge {
-      background: #1d4ed8;
-      color: #fff;
-      min-width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-    .fee-banner {
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .pay-wrapper {
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 16px 14px;
-    }
-    .pay-card {
-      background: #0f182d;
-      border: 1px solid #263554;
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-    }
-    .pay-line-1 {
-      font-size: 19px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-    .pay-line-2 {
-      font-size: 15px;
-      color: #38bdf8;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .pay-line-3 {
-      font-size: 16px;
-      color: #4ade80;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .divider-dots {
-      text-align: center;
-      color: #64748b;
-      letter-spacing: 6px;
-      font-size: 14px;
-      margin: 12px 0;
-    }
-    .copy-pay-btn {
-      width: 100%;
-      background: #091122;
-      border: 1px solid #334155;
-      color: #ffffff;
-      padding: 10px;
-      border-radius: 8px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .copy-pay-btn:active {
-      background: #1d4ed8;
-    }
-    .fee-table-box {
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-    .fee-table-header {
-      text-align: center;
-      font-size: 17px;
-      font-weight: 700;
-      color: #facc15;
-      margin-bottom: 12px;
-    }
-    .fee-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 6px;
-      border-bottom: 1px solid #162036;
-      font-size: 14px;
-    }
-    .fee-row:last-child {
-      border-bottom: none;
-    }
-    .fee-price {
-      color: #38bdf8;
-      font-weight: 700;
-    }
-    .no-hide-slip {
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px dashed #fb7185;
-      color: #fda4af;
-      text-align: center;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: 14px;
-    }
-    .note-green {
-      text-align: center;
-      color: #4ade80;
-      font-weight: 700;
-      font-size: 15px;
-      margin-top: 14px;
-    }
-    .warn-box {
-      background: rgba(127, 29, 29, 0.25);
-      border: 1px solid #dc2626;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      font-size: 13px;
-      color: #fecaca;
-      margin-top: 16px;
-    }
-    .footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 12px;
-      color: #64748b;
-    }
-    .credit-link {
-      display: block;
-      background: #0b1222;
-      border: 1px solid #1e293b;
-      color: #e2e8f0;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 10px;
-      margin: 8px 0 16px;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEERATEP - กฎกลาง & ช่องทางโอน</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:'Prompt',sans-serif;background:#050811;color:#f8fafc;line-height:1.5}
+.top-banner{width:100%;max-width:540px;margin:0 auto;display:block}
+.nav{position:sticky;top:0;z-index:99;background:rgba(8,13,26,.96);border-bottom:1px solid #1e293b;padding:12px 8px;display:flex;justify-content:space-around;max-width:540px;margin:0 auto}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600}
+.nav a.brand{color:#38bdf8}
+.wrap{max-width:540px;margin:0 auto;padding:16px 14px 40px}
+.hero{text-align:center;padding:18px;background:radial-gradient(circle at top,#111d38,#050811);border-radius:16px;margin-bottom:20px}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;border:1px solid #0284c7;background:rgba(2,132,199,.15);color:#38bdf8;font-size:11px;font-weight:600}
+.clock-box{background:#091122;border:1px solid #1d4ed8;border-radius:14px;padding:12px;margin-top:14px}
+.clock-time{font-size:30px;font-weight:700;letter-spacing:2px}
+.sec{font-size:19px;font-weight:700;margin:24px 0 10px;display:flex;gap:8px}
+.sec span{color:#38bdf8}
+.card{background:#0b1222;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+.pay-card{background:#0f182d;border:1px solid #2563eb;border-radius:12px;padding:14px;text-align:center;margin-bottom:10px}
+.p1{font-size:18px;font-weight:700}
+.p2{font-size:15px;color:#38bdf8;font-weight:600;margin:4px 0}
+.p3{font-size:16px;color:#4ade80;font-weight:600;margin-bottom:10px}
+.btn{width:100%;background:#091122;border:1px solid #334155;color:#fff;padding:10px;border-radius:8px;font-family:'Prompt',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.btn-blue{border-color:#2563eb;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #162036;font-size:14px}
+.row:last-child{border:none}
+.item{background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:11px 13px;margin-bottom:7px;font-size:13.5px}
+.red{background:rgba(127,29,29,.28);border:1px solid #dc2626;border-radius:12px;padding:12px;margin:10px 0;font-size:13.5px;text-align:center}
+.num{background:#1d4ed8;color:#fff;padding:2px 7px;border-radius:5px;font-size:12px;margin-right:8px;font-weight:700}
+</style>
 </head>
 <body>
-
-  <img src="att.io1eOZr2rsQnCgqCqcuxjwIbnnco9sNHIBxo5DdnRAE.JPG" alt="คุณ ธีรเทพ" class="top-banner">
-
-  <nav class="navbar">
-    <a href="#" class="brand">⚡ TEERATEP</a>
-    <a href="#rule-main">กฎกลาง</a>
-    <a href="#rule-check">กฎเช็ค</a>
-    <a href="#fee">ค่ากลาง</a>
-    <a href="#payment">ช่องทางโอน</a>
-  </nav>
-
-  <div class="container">
-    <div class="hero">
-      <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
-      <h1>🔥 TEERATEP 🔥</h1>
-      <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
-
-      <div class="clock-box">
-        <div class="clock-label">เวลาปัจจุบัน</div>
-        <div class="clock-time" id="clock">00:00:00</div>
-        <div class="clock-date" id="date">กำลังโหลดวันที่...</div>
-      </div>
+<img src="att.io1eOZr2rsQnCgqCqcuxjwIbnnco9sNHIBxo5DdnRAE.JPG" class="top-banner">
+<nav class="nav">
+  <a href="#" class="brand">⚡ TEERATEP</a>
+  <a href="#pay">ช่องทางโอน</a>
+  <a href="#r1">กฎกลาง</a>
+  <a href="#r2">กฎเช็ค</a>
+  <a href="#fee">ค่ากลาง</a>
+</nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
+    <h1 style="margin:6px 0;font-size:26px">🔥 TEERATEP 🔥</h1>
+    <div style="color:#cbd5e1;font-size:13px">กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</div>
+    <div class="clock-box">
+      <div style="font-size:12px;color:#38bdf8">เวลาปัจจุบัน</div>
+      <div class="clock-time" id="c">00:00:00</div>
+      <div style="font-size:13px;color:#94a3b8" id="d">กำลังโหลด...</div>
     </div>
+  </div>
 
-    <div class="sec-title" id="rule-main"><span>02</span> กฎกลาง</div>
-    <button class="copy-all-btn" onclick="copyMainRules(this)">📋 คัดลอกกฎทั้งหมด</button>
+  <div class="sec" id="pay"><span>01</span> ช่องทางโอน & ค่าเนียม</div>
+  <div class="card">
+    <div class="pay-card">
+      <div class="p1">📌 239-8-89259-6 ♡♡ 🍒🍒</div>
+      <div class="p2">♡♡ 《 กสิกร 》 ♡♡</div>
+      <div class="p3">♡♡ ธีรเทพ ชัยสุนทร ♡♡✅️</div>
+      <button class="btn" onclick="cp('2398892596',this)">📋 คัดลอกเลขบัญชีกสิกร</button>
+    </div>
+    <div style="text-align:center;color:#64748b;letter-spacing:6px;margin:8px 0">: : : : : :</div>
+    <div class="pay-card">
+      <div class="p1">📌 0930609398 วอเลท 🍒🍒</div>
+      <div class="p2">♡♡ 《 วอเวท 》 ♡♡</div>
+      <div class="p3">♡♡ กฤภาพ ชนะภักดี ♡♡✅️</div>
+      <button class="btn" onclick="cp('0930609398',this)">📋 คัดลอกเลขวอเลท</button>
+    </div>
+    <div style="text-align:center;font-size:14px;margin-top:10px">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖</div>
+    <div style="text-align:center;font-size:12.5px;color:#94a3b8;margin-top:4px">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</div>
+  </div>
 
-    <div id="main-rules-list">
-      <div class="rule-item">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div>
-      <div class="rule-item">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
-      <div class="rule-item">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div>
-      <div class="rule-item">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
-      <div class="rule-item">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
-      <div class="rule-item">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
-      <div class="rule-item">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ‼️</div>
-      <div class="rule-item">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
-      <div class="rule-item">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
-      <div class="rule-item">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
-      <div class="rule-item">✅ ค้านละเช็คไม่ได้❌</div>
-      <div class="rule-item">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
-      <div class="rule-item">✅ สกิลปล่อยว่างไม่หัก</div>
-      <div class="rule-item">✅ ไม่นับแบนหมก แบนเวล</div>
+  <div class="card">
+    <div style="text-align:center;font-size:17px;font-weight:700;color:#facc15;margin-bottom:8px">^^ค่าเนียมม^^</div>
+    <div class="row"><span>1-20.</span><b style="color:#38bdf8">= 1</b></div>
+    <div class="row"><span>21-70.</span><b style="color:#38bdf8">= 2</b></div>
+    <div class="row"><span>71-100.</span><b style="color:#38bdf8">= 3</b></div>
+    <div class="row"><span>101-150</span><b style="color:#38bdf8">= 5</b></div>
+    <div class="row"><span>151-211</span><b style="color:#38bdf8">= 10</b></div>
+    <div class="row"><span>212-250</span><b style="color:#38bdf8">= 15</b></div>
+    <div class="row"><span>251-310</span><b style="color:#38bdf8">= 20</b></div>
+    <div style="background:rgba(244,63,94,.15);border:1px dashed #fb7185;color:#fda4af;text-align:center;padding:8px;border-radius:8px;margin-top:10px;font-size:13.5px;font-weight:600">::: งดปิดสลิปนะครับ🍒🍒 :::</div>
+    <div style="text-align:center;color:#4ade80;font-weight:700;margin-top:10px">อย่าลืมโอนค่าเนียมนะครับ💚💚</div>
+  </div>
+
+  <div class="red">⚠️ เช็คเลขบัญชีกลางก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴</div>
+
+  <div class="sec" id="r1"><span>02</span> กฎกลาง</div>
+  <button class="btn btn-blue" onclick="cpEl('list1',this)">📋 คัดลอกกฎทั้งหมด</button>
+  <div id="list1">
+    <div class="item">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div>
+    <div class="item">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
+    <div class="item">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div>
+    <div class="item">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
+    <div class="item">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+    <div class="item">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
+    <div class="item">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ‼️</div>
+    <div class="item">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
+    <div class="item">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
+    <div class="item">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
+    <div class="item">✅ ค้านละเช็คไม่ได้❌</div>
+    <div class="item">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
+    <div class="item">✅ สกิลปล่อยว่างไม่หัก</div>
+    <div class="item">✅ ไม่นับแบนหมก แบนเวล</div>
+    <div class="item">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
+    <div class="item">✅ สร้างผิดไม่หัก</div>
+    <div class="item">✅ ย้อนทีนับ<br>🍒 ย้อนติดประวัติเฟส<br>🍒 ย้อนติดสลิป<br>🍒 ย้อนติดแชท<br>🍒 อัดช็อตยิง<br>🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง</div>
+  </div>
+  <div class="red"><b>กฎห้าม 📌</b><br>ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5<br>👉 ค่ากลางหัก5วินทุกกรณี 👈 | ไม่ปักไม่นับ 📌 | จบค้านทันที ✅</div>
+
+  <div class="sec" id="r2"><span>03</span> กฎการเช็ค</div>
+  <button class="btn btn-blue" onclick="cpEl('list2',this)">📋 คัดลอกกฎการเช็ค</button>
+  <div id="list2">
+    <div class="item"><span class="num">1</span>คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div>
+    <div class="item"><span class="num">2</span>จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น(ไม่พิมพ์ไม่ปรับ)</div>
+    <div class="item"><span class="num">3</span>คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div>
+    <div class="item"><span class="num">4</span>คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div>
+    <div class="item"><span class="num">5</span>จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div>
+    <div class="item"><span class="num">6</span>จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div>
+    <div class="item"><span class="num">7</span>เช็ค เลส เช็ค ไลน์ เช็คเมมโมรี่ การ์ด เช็คไฟล์</div>
+    <div class="item"><span class="num">8</span>ชวนคุยนอกเรื่องไม่เช็คแล้ว</div>
+    <div class="item"><span class="num">9</span>เช็คได้ 1 รอบไม่เกิน 30 นาที</div>
+    <div class="item"><span class="num">10</span>ถ้าเจอไฟล์ปรับแพ้ทุกกรณี/ ถ้าข้างในไฟล์เปล่าไม่ปรับ</div>
+  </div>
+
+  <div class="sec" id="fee"><span>04</span> ค่ากลาง</div>
+  <div class="card" style="text-align:center;font-size:18px;font-weight:700">📍 ค่ากลาง 5 บาท 📍</div>
+
+  <div style="text-align:center;font-size:12px;color:#64748b;margin-top:20px">
+    C R E D I T<br>
+    <a href="https://facebook.com" style="color:#38bdf8;text-decoration:none">https://facebook.com</a><br><br>
+    © TEERATEP MIDDLEMAN
+  </div>
+</div>
+<script>
+setInterval(()=>{const n=new Date();document.getElementById('c').textContent=n.toLocaleTimeString('th-TH',{hour12:false});document.getElementById('d').textContent=n.toLocaleDateString('th-TH',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},1000);
+function cp(t,b){navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='✅ คัดลอกแล้ว';setTimeout(()=>b.textContent=o,2000)}
+function cpEl(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText);const o=b.textContent;b.textContent='✅ คัดลอกทั้งหมดแล้ว';setTimeout(()=>b.textContent=o,2000)}
+</script>
+</body>
+</html>
