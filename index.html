@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>คุณ ธีรเทพ - กฎกลาง & ช่องทางโอน</title>
+  <title>TEERATEP - กฎกลาง & ช่องทางโอน</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'Prompt', sans-serif;
-      background-color: #060a14;
+      background-color: #050811;
       color: #f8fafc;
-      line-height: 1.6;
+      line-height: 1.55;
     }
     .top-banner {
       width: 100%;
-      max-width: 600px;
+      max-width: 540px;
       margin: 0 auto;
       display: block;
     }
@@ -24,7 +24,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 18, 34, 0.95);
+      background: rgba(8, 13, 26, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid #1e293b;
       border-bottom: 1px solid #1e293b;
@@ -32,11 +32,11 @@
       display: flex;
       justify-content: space-around;
       align-items: center;
-      max-width: 600px;
+      max-width: 540px;
       margin: 0 auto;
     }
     .navbar a {
-      color: #cbd5e1;
+      color: #e2e8f0;
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
@@ -46,14 +46,14 @@
       font-weight: 700;
     }
     .container {
-      max-width: 600px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 16px 14px 40px;
     }
     .hero {
       text-align: center;
-      padding: 24px 16px;
-      background: radial-gradient(circle at top, #132240 0%, #060a14 100%);
+      padding: 20px 14px;
+      background: radial-gradient(circle at top, #111d38 0%, #050811 100%);
       border-radius: 16px;
       margin-bottom: 24px;
     }
@@ -64,146 +64,289 @@
       border: 1px solid #0284c7;
       background: rgba(2, 132, 199, 0.15);
       color: #38bdf8;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero h1 {
       font-size: 28px;
-      margin: 0 0 8px;
-      line-height: 1.3;
+      margin: 0 0 6px;
     }
     .hero p {
-      color: #94a3b8;
-      font-size: 14px;
-      margin: 0 0 20px;
+      color: #cbd5e1;
+      font-size: 13px;
+      margin: 0 0 18px;
     }
     .clock-box {
-      background: #0b1324;
+      background: #091122;
       border: 1px solid #1d4ed8;
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 0 0 20px rgba(29, 78, 216, 0.25);
     }
     .clock-label {
       font-size: 12px;
       color: #38bdf8;
-      margin-bottom: 4px;
     }
     .clock-time {
       font-size: 32px;
       font-weight: 700;
       letter-spacing: 2px;
       color: #ffffff;
+      margin: 2px 0;
     }
     .clock-date {
       font-size: 13px;
       color: #94a3b8;
-      margin-top: 4px;
     }
-    .section-card {
-      background: #0d1424;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    .section-header {
+    .sec-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 26px 0 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 10px;
+      gap: 8px;
     }
-    .section-num {
-      background: #1d4ed8;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
+    .sec-title span {
       color: #38bdf8;
-      margin: 0;
     }
-    ul.rule-list {
-      margin: 0;
-      padding-left: 18px;
-      color: #e2e8f0;
-      font-size: 14px;
-    }
-    ul.rule-list li {
-      margin-bottom: 8px;
-    }
-    .highlight {
-      color: #fbbf24;
-      font-weight: 600;
-    }
-    .danger {
-      color: #f87171;
-      font-weight: 600;
-    }
-    table {
+    .copy-all-btn {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-    th, td {
-      border: 1px solid #1e293b;
-      padding: 10px;
-      text-align: center;
-    }
-    th {
-      background: #13203b;
-      color: #38bdf8;
-    }
-    .pay-box {
-      background: #131c31;
+      background: #0d1528;
       border: 1px solid #2563eb;
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .copy-all-btn:active {
+      background: #1e3a8a;
+    }
+    .rule-item {
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #f1f5f9;
+    }
+    .sub-bullets {
+      margin-top: 8px;
+      padding-left: 8px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .sub-bullets div {
+      margin-bottom: 4px;
+    }
+    .red-box {
+      background: rgba(127, 29, 29, 0.28);
+      border: 1px solid #dc2626;
       border-radius: 12px;
       padding: 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .red-box .title {
+      color: #f87171;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .center-pill {
+      background: rgba(127, 29, 29, 0.25);
+      border: 1px solid #b91c1c;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .grid-card {
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .check-card {
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #162036;
+      font-size: 13.5px;
+    }
+    .check-row:last-child {
+      border-bottom: none;
+    }
+    .num-badge {
+      background: #1d4ed8;
+      color: #fff;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .fee-banner {
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .pay-wrapper {
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 16px 14px;
+    }
+    .pay-card {
+      background: #0f182d;
+      border: 1px solid #263554;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .pay-line-1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .pay-line-2 {
+      font-size: 15px;
+      color: #38bdf8;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .pay-line-3 {
+      font-size: 16px;
+      color: #4ade80;
+      font-weight: 600;
       margin-bottom: 12px;
+    }
+    .divider-dots {
+      text-align: center;
+      color: #64748b;
+      letter-spacing: 6px;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    .copy-pay-btn {
+      width: 100%;
+      background: #091122;
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .copy-pay-btn:active {
+      background: #1d4ed8;
+    }
+    .fee-table-box {
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .fee-table-header {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #facc15;
+      margin-bottom: 12px;
+    }
+    .fee-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 10px 6px;
+      border-bottom: 1px solid #162036;
+      font-size: 14px;
     }
-    .pay-info div:first-child {
-      font-size: 12px;
-      color: #94a3b8;
+    .fee-row:last-child {
+      border-bottom: none;
     }
-    .pay-info div:last-child {
-      font-size: 16px;
+    .fee-price {
+      color: #38bdf8;
       font-weight: 700;
-      color: #ffffff;
     }
-    .copy-btn {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 12px;
+    .no-hide-slip {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px dashed #fb7185;
+      color: #fda4af;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
+      margin-top: 14px;
     }
-    .copy-btn:active {
-      background: #1d4ed8;
+    .note-green {
+      text-align: center;
+      color: #4ade80;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 14px;
+    }
+    .warn-box {
+      background: rgba(127, 29, 29, 0.25);
+      border: 1px solid #dc2626;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #fecaca;
+      margin-top: 16px;
     }
     .footer {
       text-align: center;
+      margin-top: 24px;
       font-size: 12px;
       color: #64748b;
-      margin-top: 30px;
     }
-    .footer a {
-      color: #38bdf8;
+    .credit-link {
+      display: block;
+      background: #0b1222;
+      border: 1px solid #1e293b;
+      color: #e2e8f0;
       text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 8px 0 16px;
+      font-size: 13px;
     }
   </style>
 </head>
@@ -212,7 +355,7 @@
   <img src="att.io1eOZr2rsQnCgqCqcuxjwIbnnco9sNHIBxo5DdnRAE.JPG" alt="คุณ ธีรเทพ" class="top-banner">
 
   <nav class="navbar">
-    <a href="#" class="brand">⚡ MIDDLEMAN</a>
+    <a href="#" class="brand">⚡ TEERATEP</a>
     <a href="#rule-main">กฎกลาง</a>
     <a href="#rule-check">กฎเช็ค</a>
     <a href="#fee">ค่ากลาง</a>
@@ -222,7 +365,7 @@
   <div class="container">
     <div class="hero">
       <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
-      <h1>🔥 กฎกลาง & ช่องทางโอน 🔥</h1>
+      <h1>🔥 TEERATEP 🔥</h1>
       <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
 
       <div class="clock-box">
@@ -232,115 +375,21 @@
       </div>
     </div>
 
-    <div class="section-card" id="rule-main">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title">กฎกลาง</h2>
-      </div>
-      <ul class="rule-list">
-        <li>ตั้งชื่อกลุ่มแล้วหากมีการยกเลิก <span class="highlight">หักค่าดำเนินการ 5 บาท</span> จากฝ่ายที่ยกเลิก</li>
-        <li>การทักท้วงหรือค้าน ให้เวลาเรื่องละ <span class="highlight">30 นาที</span> ห้ามค้านซ้ำ หากค้านซ้ำจะเริ่มนับเวลาใหม่</li>
-        <li>หลังจากจบรายการและไม่มีการค้านครบ <span class="highlight">3 นาที</span> จะทำการโอนเงินทันที</li>
-        <li>กรณีฝากเงินแล้วไม่เล่น หรือตกลงกันไม่ได้ <span class="danger">หักค่าเสียเวลา 5 บาท</span></li>
-        <li>ยึดการตัดสินของคนกลางเป็นที่สิ้นสุดในทุกกรณี</li>
-      </ul>
-    </div>
+    <div class="sec-title" id="rule-main"><span>02</span> กฎกลาง</div>
+    <button class="copy-all-btn" onclick="copyMainRules(this)">📋 คัดลอกกฎทั้งหมด</button>
 
-    <div class="section-card" id="rule-check">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title">กฎเช็ค / หลักฐาน</h2>
-      </div>
-      <ul class="rule-list">
-        <li>ต้องอัดคลิปหน้าจอตั้งแต่เริ่มเข้าเกมจนจบเกมเพื่อใช้เป็นหลักฐาน</li>
-        <li>หากพบการใช้โปรแกรมช่วยเล่นหรือผิดกติกาที่ตกลงกันไว้ <span class="danger">ปรับแพ้ทันที</span></li>
-        <li>ส่งหลักฐานภายในเวลาที่กำหนด หากเกินเวลาถือว่าสละสิทธิ์</li>
-      </ul>
-    </div>
-
-    <div class="section-card" id="fee">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title">ตารางค่ากลาง & ค่าธรรมเนียม</h2>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>ยอดเดิมพัน / รายการ</th>
-            <th>ค่าบริการกลาง</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>ทุกยอดรายการ</td>
-            <td class="highlight">5 บาท</td>
-          </tr>
-          <tr>
-            <td>ค่าธรรมเนียมวอเลต (กรณีโอนต่างระบบ)</td>
-            <td>1 - 5 บาท</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="section-card" id="payment">
-      <div class="section-header">
-        <span class="section-num">04</span>
-        <h2 class="section-title">ช่องทางโอนเงิน</h2>
-      </div>
-
-      <div class="pay-box">
-        <div class="pay-info">
-          <div>TrueMoney Wallet</div>
-          <div id="wallet-num">0971402065</div>
-        </div>
-        <button class="copy-btn" onclick="copyText('0971402065', this)">คัดลอก</button>
-      </div>
-
-      <div class="pay-box">
-        <div class="pay-info">
-          <div>ธนาคารกรุงไทย (KTB)</div>
-          <div id="bank-num">4410544071</div>
-        </div>
-        <button class="copy-btn" onclick="copyText('4410544071', this)">คัดลอก</button>
-      </div>
-
-      <p style="text-align: center; font-size: 14px; color: #38bdf8; margin: 10px 0 0;">
-        ชื่อบัญชี: <strong>ธีรเทพ (แก้ไขชื่อบัญชีตรงนี้)</strong>
-      </p>
-    </div>
-
-    <div class="footer">
-      <p>CREDIT: <a href="https://facebook.com" target="_blank">ติดต่อ Facebook คลิกที่นี่</a></p>
-    </div>
-  </div>
-
-  <script>
-    function updateClock() {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('th-TH', { hour12: false });
-      const dateStr = now.toLocaleDateString('th-TH', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-      document.getElementById('clock').textContent = timeStr;
-      document.getElementById('date').textContent = dateStr;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text);
-      const original = btn.textContent;
-      btn.textContent = 'คัดลอกแล้ว ✓';
-      btn.style.background = '#16a34a';
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.style.background = '#2563eb';
-      }, 2000);
-    }
-  </script>
-</body>
-</html>
+    <div id="main-rules-list">
+      <div class="rule-item">✅ ตั้งชื่อกลุ่มแล้วยก หัก5 คนยก</div>
+      <div class="rule-item">✅ ค้าน เรื่องละ30นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
+      <div class="rule-item">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง3นาทีไม่ค้านโอน</div>
+      <div class="rule-item">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
+      <div class="rule-item">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+      <div class="rule-item">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
+      <div class="rule-item">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น ‼️</div>
+      <div class="rule-item">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
+      <div class="rule-item">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
+      <div class="rule-item">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
+      <div class="rule-item">✅ ค้านละเช็คไม่ได้❌</div>
+      <div class="rule-item">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
+      <div class="rule-item">✅ สกิลปล่อยว่างไม่หัก</div>
+      <div class="rule-item">✅ ไม่นับแบนหมก แบนเวล</div>
